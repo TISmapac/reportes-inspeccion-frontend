@@ -23,6 +23,9 @@
               "zone.js"
             ],
             "tsConfig": "tsconfig.app.json",
+            "allowedCommonJsDependencies": [
+              "xlsx"
+            ],
             "assets": [
               "src/favicon.ico",
               "src/assets"

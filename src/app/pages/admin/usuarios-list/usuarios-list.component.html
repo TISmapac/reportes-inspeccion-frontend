@@ -1,0 +1,82 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Usuarios</h4>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a routerLink="/dashboard/reportes">Inicio</a></li>
+      <li class="breadcrumb-item active">Usuarios</li>
+    </ol>
+  </nav>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <div class="mb-3">
+      <a routerLink="/dashboard/admin/usuarios/nuevo" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i> Nuevo usuario
+      </a>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr class="text-secondary">
+            <th>Nombre</th>
+            <th>Email</th>
+            <th style="width: 160px">Rol</th>
+            <th class="text-end" style="width: 260px">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="loading">
+            <td colspan="4" class="text-center py-4">
+              <span class="spinner-border spinner-border-sm me-2"></span> Cargando…
+            </td>
+          </tr>
+          <tr *ngIf="!loading && usuarios.length === 0">
+            <td colspan="4" class="text-center text-secondary py-4">Sin usuarios registrados.</td>
+          </tr>
+
+          <ng-container *ngFor="let u of usuarios">
+            <tr>
+              <td>{{ u.nombre }}</td>
+              <td>{{ u.email }}</td>
+              <td>
+                <select
+                  class="form-select form-select-sm"
+                  [ngModel]="u.role_id"
+                  (ngModelChange)="cambiarRol(u, $event)"
+                >
+                  <option *ngFor="let r of roles" [ngValue]="r.id">{{ r.nombre }}</option>
+                </select>
+              </td>
+              <td class="text-end text-nowrap">
+                <button class="btn btn-sm btn-outline-secondary" (click)="abrirPassword(u)">
+                  <i class="bi bi-key me-1"></i> Contraseña
+                </button>
+                <button class="btn btn-sm btn-outline-danger ms-1" (click)="eliminar(u)">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </td>
+            </tr>
+            <!-- Fila inline para cambiar contraseña -->
+            <tr *ngIf="editandoPasswordId === u.id" class="table-light">
+              <td colspan="4">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="text-secondary small">Nueva contraseña para <b>{{ u.nombre }}</b>:</span>
+                  <input
+                    type="text"
+                    class="form-control form-control-sm w-auto"
+                    [(ngModel)]="nuevaPassword"
+                    placeholder="Nueva contraseña"
+                  />
+                  <button class="btn btn-sm btn-primary" (click)="guardarPassword(u)">Guardar</button>
+                  <button class="btn btn-sm btn-outline-secondary" (click)="cancelarPassword()">Cancelar</button>
+                </div>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

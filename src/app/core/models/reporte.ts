@@ -14,6 +14,9 @@ export interface Reporte {
   reporte_tipo?: string;
   estatus_id?: number;
   estatus?: string;
+  // Trazabilidad: capturista que creó el reporte
+  elaborated_by?: number | null;
+  capturista?: string | null;
   // Solo presentes en el detalle (joins con inspectores)
   inspector_id?: number;
   inspector?: string;

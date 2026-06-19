@@ -5,6 +5,8 @@ import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import { ReportesService } from '../../../core/services/reportes.service';
+import { ExportService } from '../../../core/services/export.service';
+import { AuthService } from '../../../core/services/auth.service';
 import { Reporte, Pagination } from '../../../core/models/reporte';
 
 @Component({
@@ -16,7 +18,19 @@ import { Reporte, Pagination } from '../../../core/models/reporte';
 })
 export class ReportesListComponent implements OnInit, OnDestroy {
   private reportesService = inject(ReportesService);
+  private exportService = inject(ExportService);
+  private auth = inject(AuthService);
   private toastr = inject(ToastrService);
+
+  // Permisos
+  get puedeEditar(): boolean {
+    return this.auth.puedeEditar();
+  }
+
+  // Exportación por rango de fechas (default: mes actual)
+  exportDesde = this.primerDiaMes();
+  exportHasta = this.hoy();
+  exportando = false;
 
   reportes: Reporte[] = [];
   pagination: Pagination | null = null;
@@ -100,6 +114,39 @@ export class ReportesListComponent implements OnInit, OnDestroy {
       next: () => this.toastr.success('Reporte eliminado correctamente'),
       error: () => this.toastr.error('No se pudo eliminar el reporte'),
     });
+  }
+
+  // ---- Exportación ----
+  exportar(): void {
+    if (!this.exportDesde || !this.exportHasta) {
+      this.toastr.warning('Seleccione el rango de fechas');
+      return;
+    }
+    this.exportando = true;
+    this.reportesService.getExport(this.exportDesde, this.exportHasta).subscribe({
+      next: (rows) => {
+        this.exportando = false;
+        if (!Array.isArray(rows) || rows.length === 0) {
+          this.toastr.info('No hay reportes en el rango seleccionado');
+          return;
+        }
+        this.exportService.exportarReportes(rows, this.exportDesde, this.exportHasta);
+        this.toastr.success(`Exportados ${rows.length} reportes`);
+      },
+      error: () => {
+        this.exportando = false;
+        this.toastr.error('No se pudo generar la exportación');
+      },
+    });
+  }
+
+  private hoy(): string {
+    return new Date().toISOString().substring(0, 10);
+  }
+
+  private primerDiaMes(): string {
+    const d = new Date();
+    return new Date(d.getFullYear(), d.getMonth(), 1).toISOString().substring(0, 10);
   }
 
   badgeClass(estatus?: string): string {

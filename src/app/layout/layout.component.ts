@@ -23,6 +23,18 @@ export class LayoutComponent implements OnInit, OnDestroy {
     return this.auth.user()?.nombre ?? 'Usuario';
   }
 
+  get rol(): string {
+    return this.auth.role;
+  }
+
+  get puedeEditar(): boolean {
+    return this.auth.puedeEditar();
+  }
+
+  get esAdmin(): boolean {
+    return this.auth.esAdmin();
+  }
+
   ngOnInit(): void {
     // Clases que AdminLTE espera en el body para el layout fijo y el breakpoint del sidebar
     const body = this.document.body;

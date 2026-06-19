@@ -28,6 +28,11 @@ export class ReportesService {
     return this.http.get<Reporte[]>(`${this.apiUrl}reportes/${id}`);
   }
 
+  /** Detalle plano para exportación/estadísticas, filtrado por rango de fechas */
+  getExport(desde: string, hasta: string): Observable<any[]> {
+    return this.http.get<any[]>(`${this.apiUrl}reportes/export?desde=${desde}&hasta=${hasta}`);
+  }
+
   /** Busca por 'folio' o 'contrato' */
   getReportesByCriterio(criterio: 'folio' | 'contrato', valor: string | number): Observable<Reporte[]> {
     return this.http.get<Reporte[]>(`${this.apiUrl}reportes/criterio/${criterio}/id/${valor}`);

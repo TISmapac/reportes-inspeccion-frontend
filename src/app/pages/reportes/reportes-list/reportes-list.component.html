@@ -13,7 +13,7 @@
   <div class="card-body">
     <!-- Barra de acciones -->
     <div class="row g-2 align-items-center mb-3">
-      <div class="col-12 col-md-auto">
+      <div class="col-12 col-md-auto" *ngIf="puedeEditar">
         <a routerLink="/dashboard/reportes/nuevo" class="btn btn-primary">
           <i class="bi bi-plus-lg me-1"></i> Nuevo reporte
         </a>
@@ -40,6 +40,28 @@
       </div>
     </div>
 
+    <!-- Exportación a Excel por rango de fechas -->
+    <div class="row g-2 align-items-end mb-3 p-2 bg-body-secondary rounded">
+      <div class="col-auto">
+        <label class="form-label small mb-1">Desde</label>
+        <input type="date" class="form-control form-control-sm" [(ngModel)]="exportDesde" />
+      </div>
+      <div class="col-auto">
+        <label class="form-label small mb-1">Hasta</label>
+        <input type="date" class="form-control form-control-sm" [(ngModel)]="exportHasta" />
+      </div>
+      <div class="col-auto">
+        <button class="btn btn-success btn-sm" (click)="exportar()" [disabled]="exportando">
+          <span *ngIf="exportando" class="spinner-border spinner-border-sm me-1"></span>
+          <i class="bi bi-file-earmark-excel me-1" *ngIf="!exportando"></i>
+          Exportar a Excel
+        </button>
+      </div>
+      <div class="col d-none d-md-block text-secondary small">
+        Genera un libro con detalle y estadísticas (por capturista, tipo, mes, colonia e inspector).
+      </div>
+    </div>
+
     <!-- Tabla -->
     <div class="table-responsive">
       <table class="table table-hover align-middle">
@@ -51,18 +73,19 @@
             <th>Estatus</th>
             <th>Fecha reporte</th>
             <th>Fecha realización</th>
+            <th>Capturista</th>
             <th class="text-end">Acciones</th>
           </tr>
         </thead>
         <tbody>
           <tr *ngIf="loading">
-            <td colspan="7" class="text-center py-4">
+            <td colspan="8" class="text-center py-4">
               <span class="spinner-border spinner-border-sm me-2"></span> Cargando…
             </td>
           </tr>
 
           <tr *ngIf="!loading && reportes.length === 0">
-            <td colspan="7" class="text-center text-secondary py-4">Sin reportes para mostrar.</td>
+            <td colspan="8" class="text-center text-secondary py-4">Sin reportes para mostrar.</td>
           </tr>
 
           <tr *ngFor="let r of reportes">
@@ -72,8 +95,10 @@
             <td><span class="badge" [ngClass]="badgeClass(r.estatus)">{{ r.estatus }}</span></td>
             <td>{{ r.fecha_reporte }}</td>
             <td>{{ r.fecha_realizacion }}</td>
+            <td>{{ r.capturista || '—' }}</td>
             <td class="text-end text-nowrap">
               <a
+                *ngIf="puedeEditar"
                 [routerLink]="['/dashboard/reportes', r.id, 'editar']"
                 class="btn btn-sm btn-link text-primary p-1"
                 title="Editar"
@@ -88,6 +113,7 @@
                 <i class="bi bi-search"></i>
               </a>
               <button
+                *ngIf="puedeEditar"
                 class="btn btn-sm btn-link text-danger p-1"
                 title="Eliminar"
                 (click)="eliminar(r)"

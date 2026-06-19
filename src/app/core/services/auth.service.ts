@@ -32,6 +32,20 @@ export class AuthService {
     return !!this.getToken();
   }
 
+  /** Rol del usuario actual (ADMIN | EDITOR | READER) */
+  get role(): string {
+    return this.user()?.role ?? '';
+  }
+
+  /** ADMIN y EDITOR pueden crear/editar/eliminar */
+  puedeEditar(): boolean {
+    return this.role === 'ADMIN' || this.role === 'EDITOR';
+  }
+
+  esAdmin(): boolean {
+    return this.role === 'ADMIN';
+  }
+
   getToken(): string | null {
     return localStorage.getItem(TOKEN_KEY);
   }

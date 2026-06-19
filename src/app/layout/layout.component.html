@@ -56,13 +56,13 @@
               </p>
             </a>
             <ul class="nav nav-treeview">
-              <li class="nav-item">
+              <li class="nav-item" *ngIf="puedeEditar">
                 <a routerLink="/dashboard/tipo-reportes" routerLinkActive="active" class="nav-link">
                   <i class="nav-icon bi bi-circle"></i>
                   <p>Tipo de Reportes</p>
                 </a>
               </li>
-              <li class="nav-item">
+              <li class="nav-item" *ngIf="puedeEditar">
                 <a routerLink="/dashboard/inspectores" routerLinkActive="active" class="nav-link">
                   <i class="nav-icon bi bi-circle"></i>
                   <p>Inspectores</p>
@@ -80,6 +80,17 @@
               </li>
             </ul>
           </li>
+
+          <!-- Administración (solo ADMIN) -->
+          <ng-container *ngIf="esAdmin">
+            <li class="nav-header">ADMINISTRACIÓN</li>
+            <li class="nav-item">
+              <a routerLink="/dashboard/admin/usuarios" routerLinkActive="active" class="nav-link">
+                <i class="nav-icon bi bi-people"></i>
+                <p>Usuarios</p>
+              </a>
+            </li>
+          </ng-container>
         </ul>
       </nav>
     </div>
