@@ -1,0 +1,39 @@
+<div class="mb-3">
+  <a routerLink="/dashboard/tipo-reportes" class="btn btn-link text-primary p-0 fs-4" title="Volver">
+    <i class="bi bi-arrow-left"></i>
+  </a>
+</div>
+
+<div *ngIf="loading" class="text-center py-5">
+  <span class="spinner-border"></span>
+</div>
+
+<div class="card" *ngIf="!loading">
+  <div class="card-header bg-body-secondary">
+    <h6 class="mb-0">{{ esEdicion ? 'Editar tipo de reporte' : 'Crear nuevo tipo de reporte' }}</h6>
+  </div>
+  <div class="card-body">
+    <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+      <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Nombre:</label>
+        <div class="col-sm-9">
+          <input
+            type="text"
+            class="form-control"
+            formControlName="nombre"
+            [class.is-invalid]="form.controls.nombre.touched && form.controls.nombre.invalid"
+          />
+          <div class="invalid-feedback">El nombre es obligatorio.</div>
+        </div>
+      </div>
+
+      <div class="mt-2">
+        <button type="submit" class="btn btn-primary" [disabled]="saving">
+          <span *ngIf="saving" class="spinner-border spinner-border-sm me-2"></span>
+          Guardar
+        </button>
+        <a routerLink="/dashboard/tipo-reportes" class="btn btn-outline-secondary ms-2">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>

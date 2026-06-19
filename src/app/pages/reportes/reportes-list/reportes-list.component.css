@@ -1,0 +1,14 @@
+.table thead th {
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-bottom-width: 2px;
+}
+
+.badge {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.page-link {
+  cursor: pointer;
+}

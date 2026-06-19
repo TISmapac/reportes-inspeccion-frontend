@@ -1,0 +1,18 @@
+.evidencia-thumb {
+  width: 140px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 0.375rem;
+  border: 1px solid var(--bs-border-color);
+}
+
+.btn-quitar-foto {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  line-height: 1;
+}

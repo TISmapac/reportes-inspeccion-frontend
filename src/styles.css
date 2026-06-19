@@ -1,1 +1,18 @@
-/* You can add global styles to this file, and also import other style files */
+/* Estilos globales Intranet SMAPAC */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: #f4f6f9;
+}
+
+/* El contenido principal arranca debajo del header fijo */
+.app-content {
+  min-height: calc(100vh - 120px);
+}
+
+a {
+  cursor: pointer;
+}

@@ -1,0 +1,127 @@
+<div class="mb-3">
+  <a routerLink="/dashboard/reportes" class="btn btn-link text-primary p-0 fs-4" title="Volver">
+    <i class="bi bi-arrow-left"></i>
+  </a>
+</div>
+
+<div *ngIf="loading" class="text-center py-5">
+  <span class="spinner-border"></span>
+</div>
+
+<div class="card" *ngIf="!loading">
+  <div class="card-header bg-body-secondary">
+    <h6 class="mb-0">{{ esEdicion ? 'Editar reporte' : 'Crear nuevo reporte' }}</h6>
+  </div>
+  <div class="card-body">
+    <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+      <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Contrato:</label>
+        <div class="col-sm-9">
+          <input type="text" class="form-control" formControlName="contrato"
+            [class.is-invalid]="form.controls.contrato.touched && form.controls.contrato.invalid" />
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Folio:</label>
+        <div class="col-sm-9">
+          <input type="text" class="form-control" formControlName="folio"
+            [class.is-invalid]="form.controls.folio.touched && form.controls.folio.invalid" />
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Estatus:</label>
+        <div class="col-sm-9">
+          <select class="form-select" formControlName="reporte_estatus"
+            [class.is-invalid]="form.controls.reporte_estatus.touched && form.controls.reporte_estatus.invalid">
+            <option [ngValue]="null" disabled>Seleccione…</option>
+            <option *ngFor="let e of estatus" [ngValue]="e.id">{{ e.nombre }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Tipo de reporte:</label>
+        <div class="col-sm-9">
+          <select class="form-select" formControlName="tipo_orden"
+            [class.is-invalid]="form.controls.tipo_orden.touched && form.controls.tipo_orden.invalid">
+            <option [ngValue]="null" disabled>Seleccione…</option>
+            <option *ngFor="let t of tipos" [ngValue]="t.id">{{ t.nombre }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Fecha del reporte:</label>
+        <div class="col-sm-9">
+          <input type="date" class="form-control" formControlName="fecha_reporte"
+            [class.is-invalid]="form.controls.fecha_reporte.touched && form.controls.fecha_reporte.invalid" />
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Fecha de la realización:</label>
+        <div class="col-sm-9">
+          <input type="date" class="form-control" formControlName="fecha_realizacion"
+            [class.is-invalid]="form.controls.fecha_realizacion.touched && form.controls.fecha_realizacion.invalid" />
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Descripción:</label>
+        <div class="col-sm-9">
+          <textarea class="form-control" rows="3" formControlName="descripcion"></textarea>
+        </div>
+      </div>
+
+      <!-- Inspectores -->
+      <div class="d-flex align-items-center justify-content-between border-top pt-3 mt-4">
+        <h6 class="mb-0">Inspector(es)</h6>
+        <button type="button" class="btn btn-primary btn-sm" (click)="agregarInspector()">
+          <i class="bi bi-plus-lg"></i>
+        </button>
+      </div>
+
+      <div class="row mb-2 align-items-center mt-2" *ngFor="let row of filasInspectores; let i = index">
+        <div class="col-auto text-secondary">{{ i + 1 }}</div>
+        <div class="col">
+          <select class="form-select" [(ngModel)]="filasInspectores[i]" [ngModelOptions]="{ standalone: true }">
+            <option [ngValue]="null" disabled>Seleccione un inspector…</option>
+            <option *ngFor="let insp of inspectoresCatalogo" [ngValue]="insp.id">{{ insp.nombre }}</option>
+          </select>
+        </div>
+        <div class="col-auto">
+          <button type="button" class="btn btn-outline-danger btn-sm" (click)="quitarInspector(i)">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Evidencia -->
+      <h6 class="border-top pt-3 mt-4">Evidencia</h6>
+
+      <div class="d-flex flex-wrap gap-3 mb-3" *ngIf="fotosExistentes.length > 0">
+        <div class="position-relative" *ngFor="let f of fotosExistentes">
+          <img [src]="f.url_photo" alt="Evidencia" class="evidencia-thumb" />
+          <button type="button" class="btn btn-danger btn-sm btn-quitar-foto" (click)="eliminarFotoExistente(f)">
+            <i class="bi bi-x"></i>
+          </button>
+        </div>
+      </div>
+
+      <input type="file" class="form-control" multiple accept="image/*" (change)="onArchivos($event)" />
+      <small class="text-secondary" *ngIf="nuevasFotos.length > 0">
+        {{ nuevasFotos.length }} archivo(s) seleccionado(s)
+      </small>
+
+      <div class="mt-4">
+        <button type="submit" class="btn btn-primary" [disabled]="saving">
+          <span *ngIf="saving" class="spinner-border spinner-border-sm me-2"></span>
+          {{ esEdicion ? 'Guardar cambios' : 'Crear reporte' }}
+        </button>
+        <a routerLink="/dashboard/reportes" class="btn btn-outline-secondary ms-2">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>

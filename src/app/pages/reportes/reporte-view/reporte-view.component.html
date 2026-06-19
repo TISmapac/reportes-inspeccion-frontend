@@ -1,0 +1,80 @@
+<div class="mb-3">
+  <a routerLink="/dashboard/reportes" class="btn btn-link text-primary p-0 fs-4" title="Volver">
+    <i class="bi bi-arrow-left"></i>
+  </a>
+</div>
+
+<div *ngIf="loading" class="text-center py-5">
+  <span class="spinner-border"></span>
+</div>
+
+<div *ngIf="!loading && !reporte" class="alert alert-warning">No se encontró el reporte.</div>
+
+<div class="card" *ngIf="!loading && reporte">
+  <div class="card-header bg-body-secondary">
+    <h6 class="mb-0">Detalles del reporte</h6>
+  </div>
+  <div class="card-body">
+    <div class="row mb-3">
+      <label class="col-sm-3 col-form-label fw-semibold">Contrato:</label>
+      <div class="col-sm-9">
+        <input type="text" class="form-control" [value]="reporte.contrato" readonly />
+      </div>
+    </div>
+    <div class="row mb-3">
+      <label class="col-sm-3 col-form-label fw-semibold">Folio:</label>
+      <div class="col-sm-9">
+        <input type="text" class="form-control" [value]="reporte.folio" readonly />
+      </div>
+    </div>
+    <div class="row mb-3">
+      <label class="col-sm-3 col-form-label fw-semibold">Estatus:</label>
+      <div class="col-sm-9">
+        <input type="text" class="form-control" [value]="reporte.estatus || ''" readonly />
+      </div>
+    </div>
+    <div class="row mb-3">
+      <label class="col-sm-3 col-form-label fw-semibold">Tipo de reporte:</label>
+      <div class="col-sm-9">
+        <input type="text" class="form-control" [value]="reporte.reporte_tipo || ''" readonly />
+      </div>
+    </div>
+    <div class="row mb-3">
+      <label class="col-sm-3 col-form-label fw-semibold">Fecha del reporte:</label>
+      <div class="col-sm-9">
+        <input type="text" class="form-control" [value]="reporte.fecha_reporte" readonly />
+      </div>
+    </div>
+    <div class="row mb-3">
+      <label class="col-sm-3 col-form-label fw-semibold">Fecha de la realización:</label>
+      <div class="col-sm-9">
+        <input type="text" class="form-control" [value]="reporte.fecha_realizacion" readonly />
+      </div>
+    </div>
+    <div class="row mb-3">
+      <label class="col-sm-3 col-form-label fw-semibold">Descripción:</label>
+      <div class="col-sm-9">
+        <textarea class="form-control" rows="3" readonly>{{ reporte.descripcion }}</textarea>
+      </div>
+    </div>
+
+    <!-- Inspectores -->
+    <h6 class="border-top pt-3 mt-4">Inspector(es)</h6>
+    <div *ngIf="inspectores.length === 0" class="text-secondary mb-2">Sin inspectores asignados.</div>
+    <div class="row mb-2 align-items-center" *ngFor="let insp of inspectores; let i = index">
+      <div class="col-auto text-secondary">{{ i + 1 }}</div>
+      <div class="col">
+        <input type="text" class="form-control" [value]="insp.nombre" readonly />
+      </div>
+    </div>
+
+    <!-- Evidencia -->
+    <h6 class="border-top pt-3 mt-4">Evidencia</h6>
+    <div *ngIf="fotos.length === 0" class="text-secondary">Sin evidencia fotográfica.</div>
+    <div class="d-flex flex-wrap gap-3">
+      <a *ngFor="let f of fotos" [href]="f.url_photo" target="_blank" rel="noopener">
+        <img [src]="f.url_photo" alt="Evidencia" class="evidencia-thumb" />
+      </a>
+    </div>
+  </div>
+</div>

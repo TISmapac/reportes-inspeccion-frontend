@@ -1,0 +1,8 @@
+.table thead th {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.page-link {
+  cursor: pointer;
+}

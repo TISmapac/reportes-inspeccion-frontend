@@ -1,0 +1,125 @@
+<!-- Encabezado -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Reportes</h4>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a routerLink="/dashboard/reportes">Inicio</a></li>
+      <li class="breadcrumb-item active">Reportes</li>
+    </ol>
+  </nav>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <!-- Barra de acciones -->
+    <div class="row g-2 align-items-center mb-3">
+      <div class="col-12 col-md-auto">
+        <a routerLink="/dashboard/reportes/nuevo" class="btn btn-primary">
+          <i class="bi bi-plus-lg me-1"></i> Nuevo reporte
+        </a>
+      </div>
+      <div class="col"></div>
+      <div class="col-12 col-md-auto">
+        <div class="input-group">
+          <select class="form-select flex-grow-0 w-auto" [(ngModel)]="criterio">
+            <option value="folio">Folio</option>
+            <option value="contrato">Contrato</option>
+          </select>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Buscar…"
+            [(ngModel)]="termino"
+            (keyup.enter)="buscar()"
+          />
+          <button class="btn btn-primary" (click)="buscar()">
+            <i class="bi bi-search"></i>
+          </button>
+          <button class="btn btn-outline-secondary" (click)="limpiar()">Limpiar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla -->
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr class="text-secondary">
+            <th>Contrato</th>
+            <th>Folio</th>
+            <th>Tipo</th>
+            <th>Estatus</th>
+            <th>Fecha reporte</th>
+            <th>Fecha realización</th>
+            <th class="text-end">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="loading">
+            <td colspan="7" class="text-center py-4">
+              <span class="spinner-border spinner-border-sm me-2"></span> Cargando…
+            </td>
+          </tr>
+
+          <tr *ngIf="!loading && reportes.length === 0">
+            <td colspan="7" class="text-center text-secondary py-4">Sin reportes para mostrar.</td>
+          </tr>
+
+          <tr *ngFor="let r of reportes">
+            <td class="fw-semibold">{{ r.contrato }}</td>
+            <td>{{ r.folio }}</td>
+            <td>{{ r.reporte_tipo }}</td>
+            <td><span class="badge" [ngClass]="badgeClass(r.estatus)">{{ r.estatus }}</span></td>
+            <td>{{ r.fecha_reporte }}</td>
+            <td>{{ r.fecha_realizacion }}</td>
+            <td class="text-end text-nowrap">
+              <a
+                [routerLink]="['/dashboard/reportes', r.id, 'editar']"
+                class="btn btn-sm btn-link text-primary p-1"
+                title="Editar"
+              >
+                <i class="bi bi-pencil-square"></i>
+              </a>
+              <a
+                [routerLink]="['/dashboard/reportes', r.id]"
+                class="btn btn-sm btn-link text-secondary p-1"
+                title="Ver"
+              >
+                <i class="bi bi-search"></i>
+              </a>
+              <button
+                class="btn btn-sm btn-link text-danger p-1"
+                title="Eliminar"
+                (click)="eliminar(r)"
+              >
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Paginación (solo en modo lista, no en búsqueda) -->
+    <nav *ngIf="pagination && pagination.totalPages > 1" class="d-flex justify-content-center mt-2">
+      <ul class="pagination mb-0">
+        <li class="page-item" [class.disabled]="pagination.currentPage === 1">
+          <a class="page-link" role="button" (click)="irPagina(pagination.currentPage - 1)">«</a>
+        </li>
+        <li
+          class="page-item"
+          *ngFor="let p of paginas"
+          [class.active]="p === pagination.currentPage"
+        >
+          <a class="page-link" role="button" (click)="irPagina(p)">{{ p }}</a>
+        </li>
+        <li class="page-item disabled">
+          <span class="page-link">de {{ pagination.totalPages | number }}</span>
+        </li>
+        <li class="page-item" [class.disabled]="pagination.currentPage === pagination.totalPages">
+          <a class="page-link" role="button" (click)="irPagina(pagination.currentPage + 1)">Siguiente »</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>

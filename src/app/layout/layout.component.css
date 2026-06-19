@@ -1,0 +1,58 @@
+/* Header azul tipo intranet SMAPAC */
+.app-header.navbar {
+  background-color: #2196f3;
+  border-bottom: none;
+}
+
+.app-header .nav-link {
+  color: #fff;
+  cursor: pointer;
+}
+
+.app-header .nav-link:hover {
+  color: #e3f2fd;
+}
+
+/* Sidebar oscuro */
+.app-sidebar {
+  background-color: #1b1c2a;
+}
+
+.sidebar-brand {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand-link {
+  color: #fff;
+  text-decoration: none;
+  gap: 0.5rem;
+}
+
+.brand-image {
+  height: 34px;
+  width: auto;
+}
+
+.user-panel {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nav-header {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.75rem 1rem 0.25rem;
+}
+
+/* Enlaces "próximamente" sin acción */
+.disabled-soft {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.app-footer {
+  font-size: 0.85rem;
+}
